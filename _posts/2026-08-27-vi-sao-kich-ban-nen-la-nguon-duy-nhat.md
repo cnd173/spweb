@@ -11,7 +11,7 @@ Không ai sai cả. Kịch bản nằm một file, breakdown nằm một bảng 
 
 Singularity Pencil gom bảy giai đoạn — Write, Rewrite, Visualize, Storyboard, Breakdown, Plan, Shoot — vào chung một file `.sp`. Không phải bảy phần mềm rời rồi export qua lại, mà một file, một chỗ mở ra là thấy hết.
 
-Cái giữ cho các giai đoạn đó nói chung một chuyện là scene identity: mỗi cảnh có một id ổn định, gắn từ Breakdown, không đổi khi bạn chèn thêm cảnh hay xoá cảnh phía trước nó. Plan dùng đúng id đó khi xếp lịch quay. Đến Shoot, dữ liệu không phải nhập lại lần nữa — Shoot lấy thẳng từ Breakdown và Plan.
+Cái giữ cho các giai đoạn đó nói chung một chuyện là scene identity: mỗi cảnh có một id ổn định, gắn ngay từ lúc bạn gõ scene heading ở Write, không đổi khi bạn chèn thêm cảnh hay xoá cảnh phía trước nó. Plan dùng đúng id đó khi xếp lịch quay. Đến Shoot, dữ liệu không phải nhập lại lần nữa — Shoot lấy thẳng từ Breakdown và Plan.
 
 Cái đáng nói không phải là "tự động cập nhật" — không có phép màu nào ở đây, và Singularity Pencil không tự viết lại lịch quay giùm bạn mỗi khi bạn sửa kịch bản. Việc đó vẫn của bạn. Cái nó làm là: khi có lệch, nó nói ra thay vì im lặng. Nếu bạn sửa Breakdown sau khi Plan đã lên lịch cho cảnh đó — đổi cảnh, xoá cảnh — Shoot báo cụ thể là id lịch quay đã cũ. Bạn biết ngay chỗ cần xem lại, thay vì mang ra hiện trường một bảng đã lệch từ ba tuần trước mà không ai hay.
 
