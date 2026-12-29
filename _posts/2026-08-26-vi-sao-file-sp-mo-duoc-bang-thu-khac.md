@@ -2,25 +2,27 @@
 layout: post
 title: "Vì sao file .sp mở được bằng thứ khác"
 date: 2026-08-26 20:46:38 +0700
-description: "File .sp thực chất là một file ZIP mở được bằng công cụ khác — đây là lựa chọn có chủ đích, không phải sơ suất."
+description: "File .sp thực chất là một file ZIP nên mở được bằng công cụ khác. Chúng tôi chủ ý chọn như vậy."
 tags: ["định dạng file", "local-first", "tương thích ngược", "giấy phép mở"]
 ---
-Một ngày nào đó, bạn mở lại file kịch bản cũ để tìm một cảnh từng viết ba năm trước. Phần mềm bạn dùng hồi đó không còn được cập nhật nữa. File vẫn nằm đó, nhưng công cụ đọc nó thì không. Bất cứ ai từng đổi máy tính, đổi hãng phần mềm viết kịch bản, hay chỉ đơn giản là chờ một bản cập nhật không bao giờ tới, đều biết cảm giác này.
+Một ngày nào đó, bạn mở lại file kịch bản cũ để tìm một cảnh viết ba năm trước. Phần mềm hồi đó đã ngừng cập nhật. File vẫn còn nhưng không có gì đọc được nó. Ai từng đổi máy tính, đổi phần mềm viết kịch bản hay chờ mãi một bản cập nhật đều có thể gặp chuyện này.
 
-`.sp` được thiết kế để tránh đúng tình huống đó.
+`.sp` được thiết kế để tránh tình huống đó.
 
-Về bản chất, một file `.sp` là một file ZIP chứa dữ liệu dự án. Không cần công cụ chuyên dụng để nhìn vào bên trong — một trình giải nén bình thường cũng mở được. Đây không phải là lối tắt kỹ thuật. Đây là lựa chọn để dữ liệu dự án của bạn không bị khoá sau một định dạng đóng mà chỉ một phần mềm duy nhất đọc được.
+Một file `.sp` là một file ZIP chứa dữ liệu dự án. Bạn không cần công cụ chuyên dụng để xem bên trong, vì trình giải nén bình thường cũng mở được. Chúng tôi chọn cách này để dữ liệu của bạn không bị khoá trong một định dạng mà chỉ một phần mềm đọc được.
 
-Font cũng theo nguyên tắc tương tự, nhưng theo hướng ngược lại: `.sp` không nhúng font của bên thứ ba vào file. Nó chỉ lưu profile, hash và tham chiếu tới font đang có sẵn trên máy bạn. Nghĩa là gửi file cho người khác không đồng nghĩa với việc phát tán bản sao font mà bạn đã mua giấy phép — và cũng có nghĩa là quyền sử dụng font vẫn thuộc về đúng người sở hữu nó, không phải công ty làm phần mềm.
+Với font thì ngược lại: `.sp` không nhúng font của bên thứ ba vào file. File chỉ lưu profile, hash và tham chiếu tới font có sẵn trên máy bạn. Vì vậy khi gửi file cho người khác, bạn không phát tán bản sao của font mình đã mua giấy phép. Quyền sử dụng font vẫn thuộc về người sở hữu nó.
 
-File cũng mang một document id ổn định xuyên suốt vòng đời dự án, cộng với các trường tuỳ chọn tương thích ngược. Khi công cụ thêm tính năng mới, bản file cũ của bạn — viết từ trước khi tính năng đó tồn tại — vẫn mở được bình thường. Không có tính năng mới nào có quyền làm file cũ của bạn thành file mồ côi.
+Mỗi file mang một document id giữ nguyên suốt vòng đời dự án, cùng các trường tuỳ chọn tương thích ngược. Khi công cụ có tính năng mới, file bạn lưu từ trước đó vẫn mở được bình thường.
 
-Đi ra ngoài cũng dễ như đi vào. `.sp` nhập và xuất được Fountain và FDX, hai định dạng đã quen thuộc với người viết kịch bản từ trước khi công cụ này tồn tại. Xuất PDF khi cần bản in chỉnh phân trang cho buổi đọc, xuất DOCX khi biên tập cần ghi chú bằng công cụ khác. Không ai phải học lại cách làm việc chỉ vì đổi phần mềm.
+`.sp` nhập và xuất được Fountain và FDX, hai định dạng người viết kịch bản đã quen dùng từ trước khi công cụ này ra đời. Bạn xuất PDF khi cần bản in có phân trang cho buổi đọc, và xuất DOCX khi biên tập muốn ghi chú bằng công cụ khác.
 
-Việc lưu file cũng theo cùng logic: local-first. Autosave chạy trên IndexedDB ngay trên máy bạn, và cơ chế lưu dùng Yjs — dữ liệu ưu tiên nằm ở máy bạn trước, không phụ thuộc vào việc có một máy chủ nào đó đang chạy hay không. Cộng tác trực tuyến hiện đang bị khoá mặc định, vì máy chủ production cho tính năng đó chưa sẵn sàng. Cách chia sẻ dự án lúc này đơn giản hơn: lưu file `.sp`, gửi cho người cần xem. Không có máy chủ nào đứng giữa bạn và file của mình.
+Việc lưu file theo hướng local-first. Autosave chạy trên IndexedDB ngay trên máy bạn, và cơ chế lưu dùng Yjs. Dữ liệu nằm ở máy bạn trước, không phụ thuộc vào việc có máy chủ nào đang chạy hay không. Cộng tác trực tuyến hiện chưa mở, vì việc nhiều người cùng sửa chưa kiểm xong trên máy chủ thật. Muốn chia sẻ dự án lúc này, bạn lưu file `.sp` rồi gửi cho người cần xem. Gửi theo cách này thì không có máy chủ nào của chúng tôi đứng giữa bạn và người nhận. Riêng ở bản thí điểm kín, bạn có thể tự bật đồng bộ bằng tài khoản Google: file `.sp` lưu trên Google Drive của bạn, còn máy chủ của chúng tôi giữ thông tin phiên bản.
 
-Mã nguồn của công cụ này theo giấy phép MIT. Và thứ bạn kiểm được ngay không cần tin ai: mở file `.sp` bằng một trình giải nén bình thường.
+Mã nguồn của công cụ này theo giấy phép MIT. Riêng chuyện định dạng file thì bạn tự kiểm được ngay: mở một file `.sp` bằng trình giải nén bình thường.
 
-Sản phẩm chưa phát hành công khai. Chưa có bản tải về, chưa có bảng giá, chưa có ngày ra mắt cụ thể. Tên gọi "Singularity Pencil" hiện là tên tạm, chưa qua thẩm định nhãn hiệu. Những gì viết ở trên là về cách file được thiết kế — không phải lời hứa về khi nào bạn cầm được nó trên tay.
+Sản phẩm chưa phát hành công khai. Chưa có bản tải về, bảng giá hay ngày ra mắt cụ thể. "Singularity Pencil" hiện là tên tạm, chưa qua thẩm định nhãn hiệu. Bài này nói về cách file được thiết kế và không hứa ngày bạn dùng được sản phẩm.
+
+Cập nhật ngày 29/12/2026 theo tình trạng app hiện tại.
 
 Nội dung có sự hỗ trợ của AI, được con người duyệt.
